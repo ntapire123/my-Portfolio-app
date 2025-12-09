@@ -30,7 +30,6 @@ class ProfileScreen extends StatelessWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            // Use LayoutBuilder to get the available width
             bool isTablet = constraints.maxWidth > 600;
 
             return ListView(
@@ -38,7 +37,6 @@ class ProfileScreen extends StatelessWidget {
                 _buildProfileHeader(isTablet),
                 const SizedBox(height: 20),
                 if (isTablet)
-                  // On tablets, show Bio and Skills side-by-side
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Row(
@@ -51,7 +49,6 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   )
                 else
-                  // On phones, stack them vertically
                   Column(
                     children: [
                       _buildBioCard(),
@@ -84,12 +81,15 @@ class ProfileScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          CircleAvatar(
-            radius: avatarRadius,
-            backgroundColor: Colors.white,
+          Semantics(
+            label: 'A profile picture of Your Name',
             child: CircleAvatar(
-              radius: avatarRadius - 5,
-              backgroundImage: const AssetImage('assets/images/profile.jpg'),
+              radius: avatarRadius,
+              backgroundColor: Colors.white,
+              child: CircleAvatar(
+                radius: avatarRadius - 5,
+                backgroundImage: const AssetImage('assets/images/profile.jpg'),
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -116,7 +116,6 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildBioCard() {
     return Padding(
-      // On phones, add horizontal padding. On tablets, it's handled by the parent Row.
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Card(
         elevation: 4.0,
@@ -201,11 +200,14 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildSkillChip(IconData icon, String label) {
-    return Chip(
-      avatar: Icon(icon, color: Colors.blue),
-      label: Text(label),
-      backgroundColor: Colors.blue.shade50,
-      side: BorderSide(color: Colors.blue.shade100),
+    return Semantics(
+      label: 'Skill: $label',
+      child: Chip(
+        avatar: Icon(icon, color: Colors.blue),
+        label: Text(label),
+        backgroundColor: Colors.blue.shade50,
+        side: BorderSide(color: Colors.blue.shade100),
+      ),
     );
   }
 
@@ -236,32 +238,40 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              // Use Wrap for contact buttons to handle different screen sizes gracefully
               Wrap(
                 alignment: WrapAlignment.spaceEvenly,
                 spacing: 12.0,
                 runSpacing: 12.0,
                 children: [
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      print('Email button pressed');
-                    },
-                    icon: const Icon(Icons.email),
-                    label: const Text('Email'),
+                  Semantics(
+                    label: 'Button to send an email',
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        print('Email button pressed');
+                      },
+                      icon: const Icon(Icons.email),
+                      label: const Text('Email'),
+                    ),
                   ),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      print('Phone button pressed');
-                    },
-                    icon: const Icon(Icons.phone),
-                    label: const Text('Phone'),
+                  Semantics(
+                    label: 'Button to make a phone call',
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        print('Phone button pressed');
+                      },
+                      icon: const Icon(Icons.phone),
+                      label: const Text('Phone'),
+                    ),
                   ),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      print('LinkedIn button pressed');
-                    },
-                    icon: const Icon(Icons.link),
-                    label: const Text('LinkedIn'),
+                  Semantics(
+                    label: 'Button to open LinkedIn profile',
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        print('LinkedIn button pressed');
+                      },
+                      icon: const Icon(Icons.link),
+                      label: const Text('LinkedIn'),
+                    ),
                   ),
                 ],
               ),
