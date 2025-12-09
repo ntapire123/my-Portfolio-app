@@ -28,11 +28,52 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: ListView( // Changed to ListView to make it scrollable
           children: [
             _buildProfileHeader(),
-            // Other sections will be added here
+             const SizedBox(height: 20),
+            _buildBioCard(),
+            const SizedBox(height: 20),
+            _buildSkillsCard(),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBioCard() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Card(
+        elevation: 4.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: const Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.person_outline, color: Colors.blue),
+                  SizedBox(width: 8),
+                  Text(
+                    'About Me',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12),
+              Text(
+                'A passionate developer with a love for creating beautiful, intuitive, and high-performance mobile applications. I thrive on solving complex problems and turning ideas into reality. Currently focusing on mastering the Flutter ecosystem.',
+                style: TextStyle(fontSize: 16, height: 1.5),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -79,6 +120,62 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+    Widget _buildSkillsCard() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Card(
+        elevation: 4.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.lightbulb_outline, color: Colors.blue),
+                  SizedBox(width: 8),
+                  Text(
+                    'Skills & Interests',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12.0,
+                runSpacing: 12.0,
+                children: [
+                  _buildSkillChip(Icons.phone_android, 'Flutter'),
+                  _buildSkillChip(Icons.code, 'Dart'),
+                  _buildSkillChip(Icons.draw, 'UI/UX Design'),
+                  _buildSkillChip(Icons.storage, 'Firebase'),
+                  _buildSkillChip(Icons.http, 'REST APIs'),
+                  _buildSkillChip(Icons.data_object, 'Databases'),
+                  _buildSkillChip(Icons.bug_report, 'Testing'),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSkillChip(IconData icon, String label) {
+    return Chip(
+      avatar: Icon(icon, color: Colors.blue),
+      label: Text(label),
+      backgroundColor: Colors.blue.shade50,
+      side: BorderSide(color: Colors.blue.shade100),
     );
   }
 }
