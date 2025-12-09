@@ -28,21 +28,95 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView( // Changed to ListView to make it scrollable
-          children: [
-            _buildProfileHeader(),
-             const SizedBox(height: 20),
-            _buildBioCard(),
-            const SizedBox(height: 20),
-            _buildSkillsCard(),
-          ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Use LayoutBuilder to get the available width
+            bool isTablet = constraints.maxWidth > 600;
+
+            return ListView(
+              children: [
+                _buildProfileHeader(isTablet),
+                const SizedBox(height: 20),
+                if (isTablet)
+                  // On tablets, show Bio and Skills side-by-side
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: _buildBioCard()),
+                        const SizedBox(width: 20),
+                        Expanded(child: _buildSkillsCard()),
+                      ],
+                    ),
+                  )
+                else
+                  // On phones, stack them vertically
+                  Column(
+                    children: [
+                      _buildBioCard(),
+                      const SizedBox(height: 20),
+                      _buildSkillsCard(),
+                    ],
+                  ),
+                const SizedBox(height: 20),
+                _buildContactCard(isTablet),
+                const SizedBox(height: 20),
+              ],
+            );
+          },
         ),
+      ),
+    );
+  }
+
+  Widget _buildProfileHeader(bool isTablet) {
+    final double avatarRadius = isTablet ? 80 : 60;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 32.0, horizontal: 16.0),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.blue, Colors.lightBlueAccent],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: avatarRadius,
+            backgroundColor: Colors.white,
+            child: CircleAvatar(
+              radius: avatarRadius - 5,
+              backgroundImage: const AssetImage('assets/images/profile.jpg'),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Your Name',
+            style: TextStyle(
+              fontSize: isTablet ? 32 : 26,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Flutter Developer & UI/UX Enthusiast',
+            style: TextStyle(
+              fontSize: isTablet ? 18 : 16,
+              color: Colors.white70,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildBioCard() {
     return Padding(
+      // On phones, add horizontal padding. On tablets, it's handled by the parent Row.
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Card(
         elevation: 4.0,
@@ -79,51 +153,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileHeader() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 32.0, horizontal: 16.0),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.blue, Colors.lightBlueAccent],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: const Column(
-        children: [
-          CircleAvatar(
-            radius: 60,
-            backgroundColor: Colors.white,
-            // Use ClipOval for a border effect if needed, but CircleAvatar is simpler
-            child: CircleAvatar(
-              radius: 55,
-              backgroundImage: AssetImage('assets/images/profile.jpg'),
-            ),
-          ),
-          SizedBox(height: 16),
-          Text(
-            'Your Name',
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-          SizedBox(height: 4),
-          Text(
-            'Flutter Developer & UI/UX Enthusiast',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.white70,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-    Widget _buildSkillsCard() {
+  Widget _buildSkillsCard() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Card(
@@ -176,6 +206,69 @@ class ProfileScreen extends StatelessWidget {
       label: Text(label),
       backgroundColor: Colors.blue.shade50,
       side: BorderSide(color: Colors.blue.shade100),
+    );
+  }
+
+  Widget _buildContactCard(bool isTablet) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Card(
+        elevation: 4.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.connect_without_contact, color: Colors.blue),
+                  SizedBox(width: 8),
+                  Text(
+                    'Get in Touch',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              // Use Wrap for contact buttons to handle different screen sizes gracefully
+              Wrap(
+                alignment: WrapAlignment.spaceEvenly,
+                spacing: 12.0,
+                runSpacing: 12.0,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      print('Email button pressed');
+                    },
+                    icon: const Icon(Icons.email),
+                    label: const Text('Email'),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      print('Phone button pressed');
+                    },
+                    icon: const Icon(Icons.phone),
+                    label: const Text('Phone'),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      print('LinkedIn button pressed');
+                    },
+                    icon: const Icon(Icons.link),
+                    label: const Text('LinkedIn'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
